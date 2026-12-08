@@ -31,4 +31,5 @@ xbmcgui.WindowXMLDialog = WindowXMLDialog
 xbmcaddon = mock.Mock()
 xbmcaddon.Addon.return_value.getAddonInfo.side_effect = \
     lambda key: {"id": "service.trakt.relay", "name": "Trakt Relay"}.get(key, "")
-sys.modules.update({"xbmc": xbmc, "xbmcgui": xbmcgui, "xbmcaddon": xbmcaddon})
+xbmcvfs = mock.Mock()
+sys.modules.update({"xbmc": xbmc, "xbmcgui": xbmcgui, "xbmcaddon": xbmcaddon, "xbmcvfs": xbmcvfs})
